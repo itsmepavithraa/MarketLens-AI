@@ -1,120 +1,69 @@
 # MarketLens AI – Automated Web Scraping, Data Mining & Market Intelligence
 
-**MarketLens AI** is a Python-based data intelligence project designed to automate product data collection, data preprocessing, exploratory analysis and market insights through web scraping and data mining.
+**MarketLens AI** is a Python pipeline that scrapes a book catalogue, cleans the data, stores it in MySQL with price history, and presents it in a Streamlit dashboard.
 
-The project aims to transform publicly accessible product information into structured datasets and meaningful analytical insights through an interactive dashboard.
+## Project overview
+Businesses need product information to understand pricing, categories, ratings and availability, and collecting it by hand is slow. This project automates that pipeline, using a practice catalogue as the data source.
 
-> **Project Status:** In Development
+The data comes from [books.toscrape.com](https://books.toscrape.com/), a practice site built for scraping. Its prices and ratings are randomly assigned, so the figures are not real market findings.
 
-## Project Overview
+## Features
+- **Polite scraping:** checks `robots.txt`, delays between requests, sets timeouts and retries temporary failures
+- **Full catalogue crawl:** follows pagination and reads each book's detail page
+- **Cleaning and validation:** typed values, duplicate removal, rejected rows saved with a reason
+- **MySQL storage:** normalised tables, parameterised queries, one transaction per run, safe to re-run
+- **Analysis:** overview figures, category summary, price bands and value picks
+- **Similar books:** TF-IDF and cosine similarity on titles, categories and descriptions
+- **Dashboard:** filters, Plotly charts, CSV download and scrape history
 
-Businesses often need to collect and analyze product information to understand pricing patterns, product categories, ratings and availability.
+## Pipeline
+    website -> fetch -> parse -> crawl -> clean -> MySQL -> analysis -> dashboard
 
-Manually collecting and analyzing this information can be time-consuming.
+Details are in [ARCHITECTURE.md](ARCHITECTURE.md) and [DECISIONS.md](DECISIONS.md).
 
-MarketLens AI aims to automate this process through a structured data pipeline that collects, cleans, stores, analyzes and visualizes product information.
+## Tech stack
+Python 3.13, Requests, BeautifulSoup, Pandas, NumPy, scikit-learn, MySQL 8, Streamlit, Plotly, Pytest
 
-## Objectives
+## Results of one full run
+1,000 books in 50 categories from 50 listing pages, with 0 request errors and 0 rejected rows. It took about 30 minutes.
 
-- Automate web data collection using Python.
-- Extract structured information from multiple web pages.
-- Implement pagination and data validation.
-- Clean and preprocess datasets using Pandas.
-- Store structured information in MySQL.
-- Perform exploratory data analysis and data mining.
-- Identify unusual pricing patterns using statistical techniques.
-- Generate interactive visualizations and analytical reports.
+## Setup (PowerShell)
+    git clone https://github.com/itsmepavithraa/MarketLens-AI.git
+    cd MarketLens-AI
+    python -m venv .venv
+    .venv\Scripts\python -m pip install -r requirements.txt
+    .venv\Scripts\python -m pip install -e .
+    Copy-Item .env.example .env
 
-## Technology Stack
+For storage, start MySQL 8 and put your password in `.env`. Without MySQL the dashboard shows `sample/books.csv`, a saved snapshot of one scrape.
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming |
-| Requests | HTTP requests |
-| BeautifulSoup | HTML parsing and data extraction |
-| Pandas | Data cleaning and processing |
-| NumPy | Numerical analysis |
-| MySQL | Database management |
-| Streamlit | Interactive dashboard |
-| Plotly | Data visualization |
-| Scikit-learn | Statistical and ML-based analysis |
-| Pytest | Automated testing |
+## Use
+    .venv\Scripts\python main.py all               # scrape, clean and store
+    .venv\Scripts\python main.py scrape --pages 2  # quick trial
+    .venv\Scripts\python main.py process           # clean and store the last scrape
+    .venv\Scripts\python main.py process --no-db   # clean without MySQL
+    .venv\Scripts\python -m streamlit run dashboard/app.py
 
-## System Architecture
+## Tests
+    .venv\Scripts\python -m pytest
 
-The planned workflow:
+36 tests. The 3 database tests are skipped unless `MARKETLENS_TEST_DB_PORT` points to a MySQL server (with `MARKETLENS_TEST_DB_USER` and `MARKETLENS_TEST_DB_PASSWORD` if needed). They create and then delete the database `marketlens_test`.
 
-1. **Data Collection:** Collect publicly accessible product information.
-2. **Web Scraping:** Extract product details using Requests and BeautifulSoup.
-3. **Data Preprocessing:** Clean missing values, validate records and remove duplicates.
-4. **Data Storage:** Store structured product information in MySQL.
-5. **Data Mining:** Analyze pricing, categories, ratings and availability.
-6. **Visualization:** Present analytical findings through a Streamlit dashboard.
-7. **Reporting:** Generate data-driven reports and insights.
+## Limitations
+- One site only; the parser depends on its current HTML
+- An interrupted crawl saves nothing
+- Requests run one at a time
+- Recommendation quality has not been measured
+- No scheduled runs
 
-## Data Source
-
-Initial development and testing will use:
-
-[Books to Scrape](https://books.toscrape.com/)
-
-This educational website provides a suitable environment for learning and demonstrating web scraping techniques.
-
-## Planned Features
-
-- Multi-page web scraping.
-- Product information extraction.
-- Category-wise analysis.
-- Data cleaning and validation.
-- Duplicate detection.
-- MySQL integration.
-- Product price analysis.
-- Statistical anomaly detection.
-- Interactive analytics dashboard.
-- CSV and Excel exports.
-- Automated testing.
-- Analytical report generation.
-
-## Project Structure
-
-The repository structure will be updated as development progresses.
-
-## Installation
-
-Installation and execution instructions will be added after the initial implementation is completed.
-
-## Learning Outcomes
-
-Through this project, I aim to strengthen my practical understanding of:
-
-- Web scraping and HTML parsing.
-- Data collection pipelines.
-- Data preprocessing and exploratory data analysis.
-- Relational database integration.
-- Data mining techniques.
-- Data visualization.
-- Python application development.
-- Testing and debugging.
-
-## Future Enhancements
-
-- Integration with additional permitted data sources.
-- Historical data comparison.
-- Automated data collection scheduling.
-- Advanced anomaly detection.
-- AI-powered analytical explanations.
-- Enhanced reporting and dashboard capabilities.
+## Future enhancements
+- Statistical detection of unusual prices
+- Excel export and generated reports
+- Additional permitted data sources
+- Scheduled data collection
+- Charts of price history
 
 ## Author
+**Pavithraa M S**, M.Sc. Data Science
 
-**Pavithraa M S**
-
-M.Sc. Data Science
-
-[GitHub](https://github.com/itsmepavithraa)
-
-[LinkedIn](https://www.linkedin.com/in/mspavithraa/)
-
----
-
-*This project is being developed as part of my practical learning journey in Web Scraping, Data Mining, Python and AI-powered data applications.*
+[GitHub](https://github.com/itsmepavithraa) · [LinkedIn](https://www.linkedin.com/in/mspavithraa/)

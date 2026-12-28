@@ -1,0 +1,38 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and builds
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Editors and operating system
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Generated data and logs
+data/
+logs/
+*.log
+
+# Personal notes, kept on this computer only
+INTERVIEW_PREPARATION.md
+DEVELOPMENT_LOG.md
