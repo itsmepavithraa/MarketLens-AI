@@ -8,9 +8,9 @@
 - MySQL storage
 - Analysis and dashboard
 - Similar books (quality not measured)
+- Online deployment on Streamlit Community Cloud (serves a saved snapshot)
 
 ## Not done
 - Scheduled scraping
 - Resuming an interrupted crawl
 - Measuring recommendation quality
-- Online deployment

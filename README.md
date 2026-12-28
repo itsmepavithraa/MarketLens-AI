@@ -7,6 +7,11 @@ Businesses need product information to understand pricing, categories, ratings a
 
 The data comes from [books.toscrape.com](https://books.toscrape.com/), a practice site built for scraping. Its prices and ratings are randomly assigned, so the figures are not real market findings.
 
+## Live demo
+**[Open the dashboard](https://marketlens-ai-kgu4eiow6qy5y6pfa5xrl3.streamlit.app/)**
+
+It shows a saved snapshot of one scrape; scrape history needs MySQL.
+
 ## Features
 - **Polite scraping:** checks `robots.txt`, delays between requests, sets timeouts and retries temporary failures
 - **Full catalogue crawl:** follows pagination and reads each book's detail page
