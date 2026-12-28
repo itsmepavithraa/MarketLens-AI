@@ -1,4 +1,3 @@
-# MarketLens-AI
 # MarketLens AI – Automated Web Scraping, Data Mining & Market Intelligence
 
 **MarketLens AI** is a Python-based data intelligence project designed to automate product data collection, data preprocessing, exploratory analysis and market insights through web scraping and data mining.
